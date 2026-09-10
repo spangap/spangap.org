@@ -102,7 +102,7 @@ Plus: power/CS bring-up, the input HAL, battery monitor, microSD and pin maps
 non-buildable — it makes the board usable but decides nothing about what the
 device does. The `hw-*` family covers the other supported boards the same way;
 they are listed with their radios and peripherals on the
-[Reticulous site](https://reticulous.net/overview/).
+[Reticulous site]({{ site.reticulous_url }}/overview/).
 
 ## Remote-access services
 
@@ -123,5 +123,5 @@ Bundled by `spangap-net` by default, each independent.
 
 The mesh-networking straddles — the Reticulum stack (`rns`), the LoRa, TCP,
 ESP-NOW and Auto interfaces, LXMF messaging, Nomad browsing and more — live in
-the sibling [**Reticulous**](https://reticulous.net) project, the reference
+the sibling [**Reticulous**]({{ site.reticulous_url }}/) project, the reference
 application built on this platform.

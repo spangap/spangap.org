@@ -59,7 +59,7 @@ too hard. Some things might work without PSRAM, but expect very minimal systems
 ## See it in action today
 
 It's new, but there is a real thing built on it.
-[**Reticulous**](https://reticulous.net), a rich and functional environment for
+[**Reticulous**]({{ site.reticulous_url }}/), a rich and functional environment for
 Reticulum mesh networks, was co-developed with Spangap. It serves as proof of
 concept, and you can study it for ideas. It demonstrates the LCD interface if you
 have a LilyGO T-Deck Plus.

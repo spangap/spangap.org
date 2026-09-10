@@ -27,7 +27,7 @@ early days. You might find flaws or suboptimal solutions deep inside the
 project's bowels, or end up developing alongside a fast-moving target.
 
 <div class="note warning" markdown="1">
-The [Reticulous](https://reticulous.net) mesh firmware can look mighty slick, but
+The [Reticulous]({{ site.reticulous_url }}/) mesh firmware can look mighty slick, but
 remember this is all very much alpha software. Things will shift, and important
 bits are either missing or will change shape. That said, it's in a place where it
 can produce cool applications.

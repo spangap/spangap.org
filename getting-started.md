@@ -10,7 +10,7 @@ the host needs is **Docker, git and Python 3** — everything else lives inside 
 build container and the workspace directory you create.
 
 The quickest way to see what the platform does is to build something real on it,
-so this walks through building [Reticulous](https://reticulous.net), the
+so this walks through building [Reticulous]({{ site.reticulous_url }}/), the
 Reticulum mesh firmware that was co-developed with Spangap.
 
 ## Install the launcher

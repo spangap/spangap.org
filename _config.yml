@@ -1,0 +1,45 @@
+title: Spangap
+tagline: Device Application Framework for ESP32
+description: >-
+  Spangap gives ESP32-S3 firmware a runtime worth building on: poll-free
+  multitasking, a device↔browser value store, a reactive web interface, a
+  unix-like CLI over serial/web/SSH, and phone-style apps on an LCD.
+email: rop@spangap.org
+github_org: https://github.com/spangap
+
+# Set once the site answers on its own domain; until then the URL is the
+# github.io one and the CNAME file is absent.
+url: https://spangap.github.io
+baseurl: ""
+
+nav:
+  - name: Why
+    url: /why/
+  - name: Overview
+    url: /overview/
+  - name: Getting started
+    url: /getting-started/
+  - name: Status
+    url: /status/
+
+permalink: pretty
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  hard_wrap: false
+
+plugins:
+  - jekyll-sitemap
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

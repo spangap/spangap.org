@@ -20,7 +20,23 @@ is what the `nav:` entries in `_config.yml` point at — add a page and its nav
 entry together.
 
 The design is shared with [reticulous.github.io](https://github.com/reticulous/reticulous.github.io);
-`--brand` in `site.css` is the one token that differs between the two.
+`site.css` and `_layouts/` are identical in the two repos and `--brand` is the
+one token that differs, so a change to either belongs in both.
+
+A screenshot goes in as a `figure.shot` whose image is wrapped in a button —
+`default.html` carries one overlay and a delegating click handler, so that
+markup is the whole of it and clicking the shot enlarges it (click anywhere, or
+Esc, to dismiss):
+
+```html
+<figure class="shot">
+<button type="button"><img src="{{ '/assets/img/thing.png' | relative_url }}" width="3200" height="2400" alt="…"></button>
+<figcaption>…</figcaption>
+</figure>
+```
+
+State the file's real pixel dimensions in `width`/`height` — the CSS scales it
+to the column, and the attributes keep the page from reflowing as it loads.
 
 ## Working on it
 

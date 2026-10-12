@@ -24,6 +24,8 @@ nav:
     url: /overview/
   - name: Getting started
     url: /getting-started/
+  - name: Flashing
+    url: /flashing/
   - name: Status
     url: /status/
 
@@ -48,3 +50,6 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor
+  # A deploy-time input, not site content. /flashmon/ and /builds/ are laid in
+  # by .github/workflows/pages.yml after Jekyll has run.
+  - catalogues

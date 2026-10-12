@@ -87,7 +87,7 @@ board stages the ones it has and supplies their pins as Kconfig.
 - **`gps`** — a GNSS receiver (u-blox M10 or Quectel L76K, told apart by
   autobaud): NMEA parsing, receiver power management, and clock discipline as a
   time authority.
-- **`spangap-rtc`** — a PCF8563 battery-backed wall clock: adopted at boot,
+- **`rtc`** — a PCF8563 battery-backed wall clock: adopted at boot,
   mirrored from the system clock while a live time authority is running, and
   keeping time once that authority goes quiet.
 - **`imu`** — a QMI8658 accelerometer in Wake-on-Motion, answering one question:

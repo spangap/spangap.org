@@ -5,13 +5,13 @@ description: >-
   board and flash it. All the host needs is Docker, git and Python 3.
 ---
 
-Spangap works for Linux, Mac and probably also Windows (untested as of now). All
-the host needs is **Docker, git and Python 3** — everything else lives inside the
-build container and the workspace directory you create.
+Spangap runs on Linux and Mac. Windows with WSL is untested. All the host needs
+is **Docker, git and Python 3** — everything else lives inside the build
+container and the workspace directory you create.
 
-The quickest way to see what the platform does is to build something real on it,
-so this walks through building [Reticulous]({{ site.reticulous_url }}/), the
-Reticulum mesh firmware that was co-developed with Spangap.
+This page builds something real: [Reticulous]({{ site.reticulous_url }}/), the
+Reticulum mesh firmware developed alongside Spangap. If you just want to see it
+run, [flash a ready-made image]({{ '/flashing/' | relative_url }}) first.
 
 ## Install the launcher
 
@@ -19,26 +19,25 @@ Reticulum mesh firmware that was co-developed with Spangap.
 curl -fsSL https://spangap.org/install.sh | sh
 ```
 
-That fetches the single `spangap` launcher, checks the host prerequisites and
-drops it somewhere on your `PATH`, asking where if it isn't sure. Pass
-`--bin-dir DIR` to choose the directory outright, or `-y` to accept the defaults
-without prompting.
+This downloads the `spangap` launcher, a single file, checks that Docker, git
+and Python are there, and puts it on your `PATH`, asking where if it isn't
+sure. Pass `--bin-dir DIR` to choose the directory outright, or `-y` to accept
+the defaults without prompting.
 
-The launcher is just one file, so the manual install is equally supported:
+Or do it by hand:
 
 ```sh
 curl -o ~/bin/spangap https://raw.githubusercontent.com/spangap/spangap/refs/heads/main/spangap
 chmod +x ~/bin/spangap
 ```
 
-Everything else Spangap needs — the build container, the flash/monitor venv, the
-straddle checkouts — is pulled in on demand by `spangap init` and `spangap
-build`. A workspace keeps the launcher current on its own, so installing it is a
-one-time convenience rather than a moving part.
+Everything else (the build container, the Python tools for flashing, the
+source checkouts) is fetched the first time you run `spangap init` and
+`spangap build`. The launcher keeps itself up to date afterwards.
 
 <div class="note info" markdown="1">
-If your shell doesn't seem to know about `spangap` right after installing, enter
-`rehash` and/or try again from a new terminal window.
+If your shell can't find `spangap` right after installing, open a new terminal
+window.
 </div>
 
 ## Create a workspace and watch the device
@@ -52,8 +51,8 @@ cd tdeck && \
 spangap monitor /dev/cu.usbmodem1101
 ```
 
-Leave `spangap monitor` running. It shows you the device log output, and once
-we're done it will let you switch to CLI mode by typing a command.
+Leave it running: it shows the device log, and later you can type commands
+into it.
 
 ## Build and flash
 
@@ -65,15 +64,15 @@ spangap build reticulous/reticulous --with spangap/hw-lilygo-tdeck && \
 spangap flash
 ```
 
-After downloading and building, it tells the monitor window to flash the
-firmware. When that's done the device resets, comes alive and presents a
-smartphone-like UI on the LCD as well as a full-featured web interface on a
-built-in access point whose SSID starts with `reticulous_`.
+This downloads the sources, builds, and hands the image to the monitor window,
+which flashes it. The device then reboots with a phone-style UI on the LCD and
+a WiFi access point named `reticulous_…`. Connect to that and open
+`https://reticulous.local`.
 
-## Meet it on your own network
+## Put it on your WiFi
 
-If you'd rather have the device join your own WiFi, go to the serial window and
-type `net add <ssid> <password>` — use quotes if your password has spaces.
+In the monitor window, type `net add <ssid> <password>` (quote the password if
+it has spaces).
 
 You can, and should, set a password for the web interface using your browser at
 `https://reticulous.local`, or by typing `passwd` in the serial monitor. Setting
@@ -84,10 +83,18 @@ a password also allows you to log in to the device command line interface with
 
 To do the same — minus the LCD UI — on a Heltec V4 LoRa board, replace `--with
 spangap/hw-lilygo-tdeck` with `--with spangap/hw-heltecv4`. The other board
-straddles are listed in the [overview]({{ '/overview/' | relative_url }}).
+straddles are listed on the
+[Reticulous site]({{ site.reticulous_url }}/overview/).
 
-To try Reticulous using only TCP connections to other nodes on any ESP32-S3 that
-has PSRAM, replace `--with ...` with `--flash-size <n>`, where `<n>` is the
-number of megabytes of flash your ESP32-S3 comes with. Use `spangap probe
-[<serial port>]` to find out whether your ESP32 has PSRAM and how much flash it
-has.
+On any other ESP32-S3 with PSRAM, replace `--with ...` with `--flash-size <n>`,
+`<n>` being the megabytes of flash the board has. That build has no LoRa, but
+does Reticulum over WiFi. Use `spangap probe [<serial port>]` to find out
+whether your ESP32 has PSRAM and how much flash it has.
+
+## Next
+
+To build the bare platform instead of Reticulous, use `spangap/spangap-demo`
+in place of `reticulous/reticulous`. To write a straddle of your own, start
+from the build system's
+[README]({{ site.github_org }}/spangap/blob/main/build-system/README.md),
+which says what a straddle is made of and how the build puts them together.

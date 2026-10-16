@@ -28,7 +28,7 @@ on:
         description: 'Override the catalogues file, space separated (one-off)'
         required: false
         default: ''
-  # `spangap publish-builds --notify spangap/spangap.github.io` fires this after
+  # `spangap publish-builds --notify spangap/spangap.org` fires this after
   # uploading a catalogue, so a new image is on the site without a commit.
   repository_dispatch:
     types: [catalogue-published]
@@ -41,6 +41,10 @@ env:
   # `spangap make-builds` wrote beside them.
   IMAGES_REPO: spangap/spangap-demo
   FLASHMON_REPO: spangap/flashmon
+  # The installer served at spangap.org/install.sh, which the getting-started
+  # pages pipe into a shell. Copied in at deploy time, so it is as fresh as the
+  # last deploy.
+  INSTALLER_URL: https://raw.githubusercontent.com/spangap/spangap/refs/heads/main/install.sh
 
 permissions:
   contents: read
@@ -92,6 +96,12 @@ jobs:
           test -f _site/flashmon/flashmon.js
           test -f _site/flashmon/detect/spangap_detect.bin
           echo "flashmon: $(cd .flashmon && git rev-parse --short HEAD)"
+
+      - name: Add the installer
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o _site/install.sh "${INSTALLER_URL}"
+          head -n 1 _site/install.sh | grep -q '^#!' || { echo "::error::install.sh is not a script"; exit 1; }
 
       - name: Add the image catalogues
         env:

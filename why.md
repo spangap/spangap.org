@@ -17,12 +17,12 @@ familiar problems I've battled with before when building things for the ESP32.
 
 ## Multitasking: the obstacles
 
-The ESP-IDF framework that most other ESP software (including the Arduino
-environment) lies on top of contains a fork of RTOS, a preemptive multi-tasking
-OS. But it's not like Linux or other more featured operating systems. Partly this
-is because the hardware doesn't have memory management: tasks can never be
-isolated from one another as they share the same addressable memory. But within
-that constraint, RTOS allows for multiple tasks to run concurrently.
+ESP-IDF, the framework most ESP32 software (including Arduino) sits on,
+contains FreeRTOS, a preemptive multitasking OS. But it's not like Linux or
+other more featured operating systems. Partly this is because the hardware
+doesn't have memory management: tasks can never be isolated from one another as
+they share the same addressable memory. But within that constraint, FreeRTOS
+allows for multiple tasks to run concurrently.
 
 However, it does not provide a lot of the niceties a modern programmer is used
 to. There's no kernel and just a small set of bare methods for tasks to
@@ -61,8 +61,8 @@ via an SPI bus. This PSRAM might also be in the same chip package, but it's
 slightly slower and, crucially, it is briefly inaccessible when the chip talks to
 its flash memory that shares the same bus. Typically an ESP32-S3 has a few
 hundred kilobytes of DRAM and multiple (usually 8 or 16) megabytes of PSRAM.
-Long story short: park files in flash, and all tasks that use PSRAM for their
-stacks will crash when they access it. If a few tasks need to access files, the
+Long story short: any task whose stack is in PSRAM will crash if it touches
+the flash filesystem. If a few tasks need to access files, the
 system runs out of DRAM and the only way out is to combine multiple tasks back
 into fewer and fewer — and we're back to square one.
 
@@ -72,7 +72,7 @@ re-implemented for every two tasks that needed to talk. Once communication was
 solved, one task could solve our obscure problem by having a stack in the rare
 DRAM, talking to the flash filesystem as a service to other tasks.
 
-I've realized that all these problems were essentially solvable before. But now,
+All these problems were solvable before, of course. But now,
 as I really wanted proper multitasking for my camera, I was getting accustomed to
 using LLM coding assistants, so I was a little less intimidated by the sheer
 amount of work this would involve. Don't get me wrong: there's plenty of ways to
@@ -84,8 +84,8 @@ years, instead of a few months.
 ## ITS
 
 First order of business was a way to have tasks open and close two streams, one
-in each direction, and having all tasks block waiting for the same primitive: an
-RTOS notification. Want to write to a stream to some other task? Also notify.
+in each direction, and having all tasks block waiting for the same primitive: a
+FreeRTOS notification. Want to write to a stream to some other task? Also notify.
 Want to send a queue message? Also notify. That way, all tasks could block
 waiting for notifications and nothing needs to poll.
 
@@ -123,5 +123,4 @@ running at a few Hz, barely extensible and incapable of supporting responsive
 interfaces.
 
 And that, in a nutshell, is how early April's "I should be able to multi-task on
-this cool microcontroller" exploded into the universe it is as I write this in
-June of 2026.
+this cool microcontroller" exploded into what it is now.

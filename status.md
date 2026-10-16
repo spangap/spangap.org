@@ -5,22 +5,13 @@ description: >-
   this stage.
 ---
 
-I intend for Spangap to be owned and cared for by the community of people who
-develop, extend and use it, and I released it under the **Apache 2.0** licence —
-the licence for people that don't want to spend their time thinking or talking
-about software licences. In a nutshell, this means you can use it in commercial
-software as well as part of software released under most other licences. You're
-most welcome to contribute to it, as long as you certify that you did not include
-code covered by more restrictive licences or implement anything covered by
-patents, licence fees or the like.
-
 ## Where it is
 
-Spangap is not "done" — it will likely never be — or "stable", hopefully
-sometime soon. It just got to a point where I feel it's usable and documented
-enough that having other people play with it might produce a net gain for the
-project, instead of immediately driving me nuts helping others figure it out and
-making it work.
+Spangap is not done (it never will be) and not yet stable (that should come).
+It just got to a point where I feel it's usable and documented enough that
+having other people play with it might produce a net gain for the project,
+instead of immediately driving me nuts helping others figure it out and making
+it work.
 
 While it can be a foundation for your next project as is, beware that it's very
 early days. You might find flaws or suboptimal solutions deep inside the
@@ -32,6 +23,17 @@ remember this is all very much alpha software. Things will shift, and important
 bits are either missing or will change shape. That said, it's in a place where it
 can produce cool applications.
 </div>
+
+## The licence
+
+I intend for Spangap to be owned and cared for by the community of people who
+develop, extend and use it, and I released it under the **Apache 2.0** licence —
+the licence for people that don't want to spend their time thinking or talking
+about software licences. In a nutshell, this means you can use it in commercial
+software as well as part of software released under most other licences. You're
+most welcome to contribute to it, as long as you certify that you did not include
+code covered by more restrictive licences or implement anything covered by
+patents, licence fees or the like.
 
 ## What happens next depends on you
 

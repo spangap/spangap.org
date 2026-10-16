@@ -1,4 +1,4 @@
-# spangap.github.io
+# spangap.org
 
 The Spangap website, and the flashmon page it serves. Published by
 `.github/workflows/pages.yml` — a GitHub Actions deploy, not "deploy from a
@@ -11,9 +11,10 @@ branch", because the images have to be copied in at deploy time.
 | `/`, `/overview/`, … | this repo | Jekyll |
 | `/flashmon/` | `spangap/flashmon` | checked out and copied at deploy time |
 | `/builds/<catalogue>/` | releases in `spangap/spangap-demo` | downloaded at deploy time |
+| `/install.sh` | `spangap/spangap` | downloaded at deploy time |
 
 No build output is committed here. Every deploy rebuilds the site from scratch,
-so the published site is exactly the sum of those three at that moment. It
+so the published site is exactly the sum of those four at that moment. It
 runs on every push to `main`, on a manual dispatch, and on the
 `catalogue-published` dispatch below.
 
@@ -26,7 +27,7 @@ board. Each catalogue is **one release** in `spangap/spangap-demo`, tagged
 
 ```sh
 cd <workspace>/spangap-builds/stable && spangap make-builds
-spangap publish-builds --notify spangap/spangap.github.io   # on the host
+spangap publish-builds --notify spangap/spangap.org   # on the host
 ```
 
 `publish-builds` mirrors the directory onto the release, and `--notify` fires
@@ -53,7 +54,7 @@ stating. `permalink: pretty` means `overview.md` is served at `/overview/`, whic
 is what the `nav:` entries in `_config.yml` point at — add a page and its nav
 entry together.
 
-The design is shared with [reticulous.github.io](https://github.com/reticulous/reticulous.github.io);
+The design is shared with [reticulous.net](https://github.com/reticulous/reticulous.net);
 `site.css` and `_layouts/` are identical in the two repos and `--brand` is the
 one token that differs, so a change to either belongs in both.
 
@@ -106,10 +107,38 @@ Front matter switches Liquid on for that file, so a document containing `{{` or
 
 ## The domain
 
-The site answers on `spangap.github.io` until **Settings → Pages → Custom
-domain** names `spangap.org` and the DNS records point at GitHub. A site
-published by a workflow takes its domain from that setting alone; a `CNAME`
-file in the repo does nothing. Note that
-`spangap.org/install.sh` is served elsewhere today and is what
-`getting-started.md` tells people to pipe into a shell; it must keep working
-across any such cutover.
+The site is **`spangap.org`**. Two things put it there, and only one of them
+lives in a repo at all:
+
+```
+spangap.org.        A      185.199.108.153
+spangap.org.        A      185.199.109.153
+spangap.org.        A      185.199.110.153
+spangap.org.        A      185.199.111.153
+spangap.org.        AAAA   2606:50c0:8000::153
+spangap.org.        AAAA   2606:50c0:8001::153
+spangap.org.        AAAA   2606:50c0:8002::153
+spangap.org.        AAAA   2606:50c0:8003::153
+www.spangap.org.    CNAME  spangap.github.io.
+```
+
+…and **Settings → Pages → Custom domain** on this repo, holding
+`spangap.org`, with **Enforce HTTPS** ticked once GitHub has issued the
+certificate. All four A records are GitHub's published apex set and belong in
+the zone together; the `www` record points at the org's `spangap.github.io`,
+not at the apex, and GitHub answers it with a redirect to whichever of the two
+the Pages setting names.
+
+There is deliberately **no `CNAME` file** here. That file is how a site
+published *from a branch* names its domain. A site published by a workflow —
+which this one is, for the reason in **The images** — carries its domain only in
+the Pages setting: GitHub writes no `CNAME` file for such a deploy and ignores
+one that turns up in the uploaded artifact. `url:` in `_config.yml` names the
+domain as well, but only so Jekyll can build canonical links and the sitemap; it
+decides nothing about what the site answers on.
+
+`spangap.org/install.sh` is what `getting-started.md` (and the Reticulous
+site) tells people to pipe into a shell, so the deploy copies `install.sh`
+from `spangap/spangap`'s `main` into the site root. It is as fresh as the last
+deploy: a change to the installer reaches the site on the next push here, a
+manual dispatch, or a catalogue publish.

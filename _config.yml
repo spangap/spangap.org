@@ -28,6 +28,8 @@ nav:
     url: /getting-started/
   - name: Flashing
     url: /flashing/
+  - name: Your own apps
+    url: /your-own-apps/
   - name: Status
     url: /status/
 

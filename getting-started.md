@@ -94,7 +94,8 @@ whether your ESP32 has PSRAM and how much flash it has.
 ## Next
 
 To build the bare platform instead of Reticulous, use `spangap/spangap-demo`
-in place of `reticulous/reticulous`. To write a straddle of your own, start
-from the build system's
-[README]({{ site.github_org }}/spangap/blob/main/build-system/README.md),
-which says what a straddle is made of and how the build puts them together.
+in place of `reticulous/reticulous`. To write an app of your own, read
+[Your own apps]({{ '/your-own-apps/' | relative_url }}), which builds a
+complete one; the build system's
+[README]({{ site.github_org }}/spangap/blob/main/build-system/README.md)
+has the full detail on how straddles are put together.

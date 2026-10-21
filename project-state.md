@@ -3,6 +3,8 @@ title: Project state
 description: >-
   Every open issue and pull request across the spangap, reticulous and
   sim-mesh organisations, oldest first.
+# Unlisted: not in the nav, not in the sitemap. For people who have the URL.
+sitemap: false
 # Enforced by the layout as a <meta> policy. GitHub Pages sends no response
 # headers of its own, so this is the only way to carry one. No inline script
 # runs on this page: the layout's lightbox and this page's fetch are both

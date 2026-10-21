@@ -19,7 +19,8 @@ organisations, fetched by the browser from GitHub's search API when the page is
 opened. One unauthenticated request covers all three (the search endpoint
 answers with CORS headers and allows ten calls a minute per address), so the
 page works from a static host with no token. The organisations it covers are
-the list at the top of `assets/js/project-state.js`.
+the list at the top of `assets/js/project-state.js`. The page is unlisted — no
+nav entry, `sitemap: false` — and reached only by people who have the URL.
 
 No build output is committed here. Every deploy rebuilds the site from scratch,
 so the published site is exactly the sum of those four at that moment. It

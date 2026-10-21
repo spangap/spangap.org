@@ -13,14 +13,18 @@ branch", because the images have to be copied in at deploy time.
 | `/builds/<catalogue>/` | releases in `spangap/spangap-demo` | downloaded at deploy time |
 | `/install.sh` | `spangap/spangap` | downloaded at deploy time |
 
-`/project-state/` is the one page whose content is not in any of those: it
-lists every open issue and pull request in the spangap, reticulous and sim-mesh
-organisations, fetched by the browser from GitHub's search API when the page is
-opened. One unauthenticated request covers all three (the search endpoint
-answers with CORS headers and allows ten calls a minute per address), so the
-page works from a static host with no token. The organisations it covers are
-the list at the top of `assets/js/project-state.js`. The page is unlisted — no
-nav entry, `sitemap: false` — and reached only by people who have the URL.
+`/project-state/` is the one page whose content is not in any of those: for
+each of the spangap, reticulous and sim-mesh organisations it shows the latest
+release and every open issue and pull request, fetched by the browser from
+GitHub's API when the page is opened. One unauthenticated search request covers
+every repository in all three organisations, present or future, and one
+releases request per organisation goes to the repository that carries its
+releases; the API answers with CORS headers and the limits (ten searches a
+minute, sixty other calls an hour, per address) are never approached, so the
+page works from a static host with no token. The organisations and their
+release repositories are the list at the top of `assets/js/project-state.js`.
+The page is unlisted — no nav entry, `sitemap: false` — and reached only by
+people who have the URL.
 
 No build output is committed here. Every deploy rebuilds the site from scratch,
 so the published site is exactly the sum of those four at that moment. It

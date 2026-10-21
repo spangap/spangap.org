@@ -1,22 +1,28 @@
-/* The /project-state/ table. Page-specific, so it lives beside the page's
+/* The /project-state/ page. Page-specific, so it lives beside the page's
    script rather than in site.css. */
 .state-summary{color:var(--ink-dim);margin:0 0 1em}
 .state-summary b{color:var(--ink);font-weight:700}
+.state-project{margin:0 0 2em}
+.state-project h2 a{color:inherit}
+.state-project h2 a:hover{color:var(--link)}
+.state-release{margin:0 0 .5em}
+.state-release code{margin-left:.4em}
+.state-release .when{color:var(--ink-dim)}
+.state-count,.state-none{color:var(--ink-dim);font-size:.9em;margin:0 0 .5em}
 .state-table td{font-size:.9em}
-.state-table .num{white-space:nowrap}
-.state-table .num small{color:var(--ink-dim);font-weight:300}
+.state-table .num{white-space:nowrap;color:var(--ink-dim);font-weight:300}
 .state-table .age{white-space:nowrap}
 .state-table .who{white-space:nowrap}
 .state-table .what a{font-weight:700}
-.state-table .kind{
+.kind{
   display:inline-block;font-size:.7em;font-weight:900;letter-spacing:.06em;
   text-transform:uppercase;padding:.1em .5em;border-radius:3px;
   background:var(--code-bg);color:var(--ink-dim);text-shadow:none;
-  vertical-align:middle;margin-right:.4em
+  vertical-align:middle;margin:0 .4em
 }
-.state-table .kind.pr{color:var(--info)}
-.state-table .kind.draft{color:var(--ink-dim);opacity:.7}
+.state-table .kind{margin-left:0}
+.kind.pr{color:var(--info)}
+.kind.draft{color:var(--ink-dim);opacity:.7}
 .state-table .excerpt{display:block;color:var(--ink-dim);font-size:.85em;line-height:1.4;margin-top:.2em}
 .state-table .repo{white-space:nowrap}
-.state-table .repo small{display:block;color:var(--ink-dim)}
 .state-error{color:var(--link-hover)}

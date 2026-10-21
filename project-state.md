@@ -20,20 +20,16 @@ csp: >-
   form-action 'none'
 ---
 
-Everything that is open across the [spangap](https://github.com/spangap),
-[reticulous](https://github.com/reticulous) and
-[sim-mesh](https://github.com/sim-mesh) organisations, oldest first. The list
-is fetched from GitHub by your browser when the page loads, so it is as current
-as the moment you opened it.
+For each of [Spangap](https://github.com/spangap),
+[Reticulous](https://github.com/reticulous) and
+[sim-mesh](https://github.com/sim-mesh): its latest release, then everything
+open in any of its repositories, oldest first. All of it is fetched from GitHub
+by your browser when the page loads, so it is as current as the moment you
+opened it.
 
 <link rel="stylesheet" href="{{ '/assets/css/project-state.css' | relative_url }}">
 
 <p class="state-summary" id="state-summary">Loading…</p>
-<div class="tablewrap">
-<table class="state-table" id="state-table" hidden>
-<thead><tr><th>Open for</th><th>Repository</th><th>What</th><th>Opened by</th></tr></thead>
-<tbody></tbody>
-</table>
-</div>
+<div id="state"></div>
 
 <script src="{{ '/assets/js/project-state.js' | relative_url }}"></script>

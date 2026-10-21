@@ -32,6 +32,8 @@ nav:
     url: /your-own-apps/
   - name: Status
     url: /status/
+  - name: Project state
+    url: /project-state/
 
 permalink: pretty
 markdown: kramdown

@@ -13,6 +13,14 @@ branch", because the images have to be copied in at deploy time.
 | `/builds/<catalogue>/` | releases in `spangap/spangap-demo` | downloaded at deploy time |
 | `/install.sh` | `spangap/spangap` | downloaded at deploy time |
 
+`/project-state/` is the one page whose content is not in any of those: it
+lists every open issue and pull request in the spangap, reticulous and sim-mesh
+organisations, fetched by the browser from GitHub's search API when the page is
+opened. One unauthenticated request covers all three (the search endpoint
+answers with CORS headers and allows ten calls a minute per address), so the
+page works from a static host with no token. The organisations it covers are
+the list at the top of `assets/js/project-state.js`.
+
 No build output is committed here. Every deploy rebuilds the site from scratch,
 so the published site is exactly the sum of those four at that moment. It
 runs on every push to `main`, on a manual dispatch, and on the
@@ -45,6 +53,8 @@ served.
 | `_layouts/default.html` | The page chrome: header, sidebar, article card, footer |
 | `_layouts/doc.html` | Bare skeleton for standalone documents that carry their own CSS |
 | `assets/css/site.css` | The whole design, in one file |
+| `assets/js/site.js` | The lightbox, the chrome's one script |
+| `assets/css/project-state.css`, `assets/js/project-state.js` | The `/project-state/` page's own style and fetch |
 | `index.md`, `overview.md`, … | The pages |
 | `catalogues` | Which image catalogues the site offers |
 | `.github/workflows/pages.yml` | The deploy |
@@ -55,13 +65,22 @@ is what the `nav:` entries in `_config.yml` point at — add a page and its nav
 entry together.
 
 The design is shared with [reticulous.net](https://github.com/reticulous/reticulous.net);
-`site.css` and `_layouts/` are identical in the two repos and `--brand` is the
-one token that differs, so a change to either belongs in both.
+`site.css`, `site.js` and `_layouts/` are identical in the two repos and
+`--brand` is the one token that differs, so a change to any of them belongs in
+both.
+
+The chrome carries no inline script: its one behaviour is in `assets/js/site.js`,
+loaded by `src`. That is what lets a page carry a Content-Security-Policy that
+forbids inline script. A page states one as `csp:` in its front matter and the
+layout emits it as a `<meta http-equiv>` in the head — the only form GitHub
+Pages can deliver, since it sends no response headers of its own. A page that
+sets `csp:` must keep its own style and script in files under `assets/` too;
+`/project-state/` is the example.
 
 A screenshot goes in as a `figure.shot` whose image is wrapped in a button —
-`default.html` carries one overlay and a delegating click handler, so that
-markup is the whole of it and clicking the shot enlarges it (click anywhere, or
-Esc, to dismiss):
+`default.html` carries one overlay and `site.js` a delegating click handler, so
+that markup is the whole of it and clicking the shot enlarges it (click
+anywhere, or Esc, to dismiss):
 
 ```html
 <figure class="shot">

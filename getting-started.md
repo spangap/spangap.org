@@ -82,7 +82,8 @@ a password also allows you to log in to the device command line interface with
 ## Other hardware
 
 To do the same — minus the LCD UI — on a Heltec V4 LoRa board, replace `--with
-spangap/hw-lilygo-tdeck` with `--with spangap/hw-heltecv4`. The other board
+spangap/hw-lilygo-tdeck` with `--with spangap/hw-heltecv4-r2` (or `-r8` for
+the version with 8 MB of PSRAM). The other board
 straddles are listed on the
 [Reticulous site]({{ site.reticulous_url }}/overview/).
 

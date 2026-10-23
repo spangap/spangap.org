@@ -565,7 +565,7 @@ Both switches flip, both greetings shout, the log gets a line, and so does the
 row under Settings, Apps, Hello. That is the settings store doing what it is
 for, and nothing in the straddle did anything special to take part in it.
 
-Build with `--with spangap/hw-heltecv4` instead and there is no screen, so
+Build with `--with spangap/hw-heltecv4-r2` instead and there is no screen, so
 the straddle is the service and the browser window. Build with `--no-web-ui`
 and it is the service alone. Nothing in the straddle changes between the
 three.

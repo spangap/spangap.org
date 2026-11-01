@@ -40,11 +40,12 @@ board. Each catalogue is **one release** in `spangap/spangap-demo`, tagged
 
 ```sh
 cd <workspace>/spangap-builds/stable && spangap make-builds
-spangap publish-builds --notify spangap/spangap.org   # on the host
+spangap publish-builds   # or --dry-run first
 ```
 
-`publish-builds` mirrors the directory onto the release, and `--notify` fires
-the dispatch that redeploys this site with it. A release asset cannot be
+`publish-builds` mirrors the directory onto the release, uploading only what
+changed, and the catalogue's `notify: spangap/spangap.org` in its `builds.yaml`
+makes it fire the dispatch that redeploys this site with it. A release asset cannot be
 fetched cross-origin by a browser, which is why the deploy copies the images
 into the site instead of linking them. The `catalogues` file lists which
 catalogues the site carries; a published catalogue missing from it is not

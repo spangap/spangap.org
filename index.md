@@ -52,7 +52,8 @@ Plus it shows the LCD interface too.
 The [overview]({{ '/overview/' | relative_url }}) says which module owns what.
 
 <div class="note info" markdown="1">
-Spangap currently supports the ESP32-S3 with PSRAM. The classic ESP32 and the
-C5 should not be hard to add. Without PSRAM only very small systems fit, such
-as a LoRa-only node without WiFi.
+Spangap is at home on the ESP32-S3 with PSRAM, and has board straddles for an
+ESP32-C3 and an ESP32-P4 as well. The classic ESP32 and the C5 should not be
+hard to add. Without PSRAM, as on the C3, the platform drops to a lean memory
+profile and only small systems fit.
 </div>

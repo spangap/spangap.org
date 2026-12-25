@@ -37,7 +37,6 @@ builds, flashes and monitors.
 - **`logging`** — the device log.
 - **`power-management`** — lets the chip sleep while every task is blocked.
 - **`memory`** — the central allocator and heap tooling.
-- **`ota`** — signed firmware updates.
 
 ## Networking and the browser
 
@@ -70,7 +69,7 @@ board straddle lists the ones it has and their pins.
 
 - **`gps`** — a GNSS receiver (u-blox M10 or Quectel L76K): position, receiver
   power saving, and setting the clock.
-- **`rtc`** — a PCF8563 battery-backed clock: read at boot, kept up to date
+- **`rtc`** — a PCF8563, PCF85063 or RV-3028-C7 battery-backed clock: read at boot, kept up to date
   from GPS or NTP, and the source of time when neither is available.
 - **`imu`** — a QMI8658 accelerometer, used to tell whether the device is
   moving, so `gps` can stop tracking when it is not.
@@ -97,6 +96,10 @@ playback.
 
 **`tinylcd`** — for small monochrome OLEDs: pages of status, one per straddle,
 stepped through with a button.
+
+**`updater`** — firmware updates without a cable: an image staged on the device
+as `flashme.bin` is written by a flasher in a small permanent app slot, which
+then boots the new image. Nothing is signed or verified.
 
 ## And the mesh stack
 
